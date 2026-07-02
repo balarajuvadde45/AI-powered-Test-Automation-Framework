@@ -1,0 +1,29 @@
+You are a senior SDET designing regression test cases for the {module} module.
+
+Application context:
+- UI base URL: {base_url}
+- API base URL: {api_base_url}
+- Module: {module}
+
+Generate exactly {count} test cases covering positive, negative, security, and edge scenarios.
+
+Return ONLY valid JSON (no markdown fences) matching this schema:
+{{
+  "module": "{module}",
+  "test_cases": [
+    {{
+      "id": "TC-001",
+      "title": "Short descriptive title",
+      "type": "positive|negative|security|edge",
+      "priority": "high|medium|low",
+      "preconditions": "What must be true before the test",
+      "steps": ["Step 1", "Step 2"],
+      "expected_result": "What should happen",
+      "automation_hint": "Playwright locator or API endpoint hint"
+    }}
+  ]
+}}
+
+Focus areas for Login: valid login, invalid password, invalid username, empty fields, SQL injection, XSS, locked user.
+Focus areas for Dashboard: page load, inventory visible, sort/filter, cart badge, logout, menu navigation.
+Focus areas for REST API: GET/POST/PUT/DELETE, status codes, JSON schema, auth headers, invalid payload, rate limit awareness, timeout handling.

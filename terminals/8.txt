@@ -1,0 +1,29 @@
+---
+pid: 34280
+cwd: "C:\playwright"
+command: "py -m pytest C:\\playwright\\tests\\api -m api -v --tb=no -q"
+started_at: 2026-07-02T10:05:15.995Z
+running_for_ms: 615012   
+---
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-8.3.4, pluggy-1.6.0 -- C:\Users\balar\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.0', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.14.1', 'base-url': '2.1.0', 'html': '4.1.1', 'metadata': '3.1.1', 'playwright': '0.6.2'}, 'Base URL': ''}
+rootdir: C:\playwright
+configfile: pytest.ini
+plugins: anyio-4.14.1, base-url-2.1.0, html-4.1.1, metadata-3.1.1, playwright-0.6.2
+collecting ... collected 10 items
+
+tests/api/test_rest_api.py::TestRestAPI::test_get_posts_returns_200_with_schema PASSED [ 10%]
+tests/api/test_rest_api.py::TestRestAPI::test_get_single_post_returns_200 PASSED [ 20%]
+tests/api/test_rest_api.py::TestRestAPI::test_get_nonexistent_post_returns_404 PASSED [ 30%]
+tests/api/test_rest_api.py::TestRestAPI::test_post_creates_resource PASSED [ 40%]
+tests/api/test_rest_api.py::TestRestAPI::test_put_updates_resource PASSED [ 50%]
+tests/api/test_rest_api.py::TestRestAPI::test_delete_post_returns_200 PASSED [ 60%]
+tests/api/test_rest_api.py::TestRestAPI::test_authorized_request_with_bearer_token PASSED [ 70%]
+tests/api/test_rest_api.py::TestRestAPI::test_invalid_json_payload_returns_error PASSED [ 80%]
+tests/api/test_rest_api.py::TestRestAPI::test_request_timeout_handling PASSED [ 90%]
+tests/api/test_rest_api.py::TestRestAPI::test_reqres_requires_api_key PASSED [100%]
+
+--- Generated html report: file:///C:/playwright/reports/pytest_report.html ---
+============================= 10 passed in 3.99s ==============================

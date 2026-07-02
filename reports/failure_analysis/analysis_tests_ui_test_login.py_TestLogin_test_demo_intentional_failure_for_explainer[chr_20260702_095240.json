@@ -1,0 +1,22 @@
+{
+  "test_name": "tests/ui/test_login.py::TestLogin::test_demo_intentional_failure_for_explainer[chromium]",
+  "failure_reason": "Assertion failed: expected element or value not found",
+  "likely_cause": "Locator may be outdated or page did not finish loading before assertion",
+  "evidence": [
+    "Stack trace indicates TimeoutError or assertion mismatch",
+    "HTML snippet shows page structure differs from expected state"
+  ],
+  "suggested_fix": "Add explicit wait for element visibility; verify selector matches current DOM",
+  "confidence_score": 0.78,
+  "category": "locator",
+  "retry_recommended": true,
+  "timestamp": "2026-07-02T09:52:40.219626+00:00",
+  "screenshot_path": "C:\\playwright\\screenshots\\failure_tests_ui_test_login.py_TestLogin_test_demo_intentional_failure_for_explainer[chr_20260702_095240.png",
+  "evidence_sources": [
+    "stack_trace",
+    "error_message",
+    "page_url",
+    "html_snippet",
+    "screenshot"
+  ]
+}

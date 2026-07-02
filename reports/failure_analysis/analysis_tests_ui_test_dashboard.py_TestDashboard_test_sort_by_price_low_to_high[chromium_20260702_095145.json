@@ -1,0 +1,22 @@
+{
+  "test_name": "tests/ui/test_dashboard.py::TestDashboard::test_sort_by_price_low_to_high[chromium]",
+  "failure_reason": "Assertion failed: expected element or value not found",
+  "likely_cause": "Locator may be outdated or page did not finish loading before assertion",
+  "evidence": [
+    "Stack trace indicates TimeoutError or assertion mismatch",
+    "HTML snippet shows page structure differs from expected state"
+  ],
+  "suggested_fix": "Add explicit wait for element visibility; verify selector matches current DOM",
+  "confidence_score": 0.78,
+  "category": "locator",
+  "retry_recommended": true,
+  "timestamp": "2026-07-02T09:51:45.500527+00:00",
+  "screenshot_path": "C:\\playwright\\screenshots\\failure_tests_ui_test_dashboard.py_TestDashboard_test_sort_by_price_low_to_high[chromium_20260702_095144.png",
+  "evidence_sources": [
+    "stack_trace",
+    "error_message",
+    "page_url",
+    "html_snippet",
+    "screenshot"
+  ]
+}

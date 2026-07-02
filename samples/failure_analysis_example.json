@@ -1,0 +1,15 @@
+{
+  "test_name": "tests/ui/test_demo_failure.py::test_demo_intentional_failure_for_explainer",
+  "failure_reason": "Locator #non-existent-login-btn not found within 30s timeout",
+  "likely_cause": "Selector references an element that does not exist in the Sauce Demo login page DOM",
+  "evidence": [
+    "TimeoutError on Locator.click for #non-existent-login-btn",
+    "Page HTML contains #login-button but not #non-existent-login-btn",
+    "Screenshot captured at failure time"
+  ],
+  "suggested_fix": "Replace locator with #login-button or add data-test attribute to target element",
+  "confidence_score": 0.92,
+  "category": "locator",
+  "retry_recommended": false,
+  "evidence_sources": ["stack_trace", "error_message", "page_url", "html_snippet", "screenshot"]
+}

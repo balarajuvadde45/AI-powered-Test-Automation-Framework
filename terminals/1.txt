@@ -1,0 +1,7 @@
+---
+pid: 31984
+cwd: "C:\playwright"
+command: "python -m venv C:\\playwright\\.venv"
+started_at: 2026-07-02T09:33:38.825Z
+running_for_ms: 2509997  
+---

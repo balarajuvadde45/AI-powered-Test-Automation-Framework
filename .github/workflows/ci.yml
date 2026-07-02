@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Generate LLM test cases (mock mode)
+        env:
+          LLM_PROVIDER: mock
+        run: python main.py generate
+
+      - name: Run API tests
+        env:
+          LLM_PROVIDER: mock
+          ENABLE_FAILURE_EXPLAINER: "true"
+        run: pytest -m api -v
+
+      - name: Run UI tests
+        env:
+          LLM_PROVIDER: mock
+          ENABLE_FAILURE_EXPLAINER: "true"
+        run: pytest -m "ui and not demo_failure" -v --browser chromium
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            reports/
+            screenshots/

@@ -1,0 +1,87 @@
+---
+pid: 684
+cwd: "C:\playwright"
+command: "py -m pytest C:\\playwright\\tests\\ui -m ui -v --browser chromium"
+started_at: 2026-07-02T09:50:48.166Z
+running_for_ms: 1479999  
+---
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-8.3.4, pluggy-1.6.0 -- C:\Users\balar\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.0', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.14.1', 'base-url': '2.1.0', 'html': '4.1.1', 'metadata': '3.1.1', 'playwright': '0.6.2'}, 'Base URL': ''}
+rootdir: C:\playwright
+configfile: pytest.ini
+plugins: anyio-4.14.1, base-url-2.1.0, html-4.1.1, metadata-3.1.1, playwright-0.6.2
+collecting ... collected 14 items
+
+tests/ui/test_dashboard.py::TestDashboard::test_dashboard_loads_after_login[chromium] PASSED [  7%]
+tests/ui/test_dashboard.py::TestDashboard::test_inventory_shows_six_products[chromium] PASSED [ 14%]
+tests/ui/test_dashboard.py::TestDashboard::test_sort_by_price_low_to_high[chromium] FAILED [ 21%]
+tests/ui/test_dashboard.py::TestDashboard::test_add_to_cart_updates_badge[chromium] PASSED [ 28%]
+tests/ui/test_dashboard.py::TestDashboard::test_logout_returns_to_login[chromium] PASSED [ 35%]
+tests/ui/test_dashboard.py::TestDashboard::test_burger_menu_opens[chromium] PASSED [ 42%]
+tests/ui/test_login.py::TestLogin::test_valid_login_redirects_to_inventory[chromium] PASSED [ 50%]
+tests/ui/test_login.py::TestLogin::test_invalid_password_shows_error[chromium] PASSED [ 57%]
+tests/ui/test_login.py::TestLogin::test_invalid_username_shows_error[chromium] PASSED [ 64%]
+tests/ui/test_login.py::TestLogin::test_empty_fields_show_required_error[chromium] PASSED [ 71%]
+tests/ui/test_login.py::TestLogin::test_locked_out_user_cannot_login[chromium] PASSED [ 78%]
+tests/ui/test_login.py::TestLogin::test_sql_injection_attempt_is_rejected[chromium] PASSED [ 85%]
+tests/ui/test_login.py::TestLogin::test_xss_attempt_is_rejected[chromium] PASSED [ 92%]
+tests/ui/test_login.py::TestLogin::test_demo_intentional_failure_for_explainer[chromium] FAILED [100%]
+
+================================== FAILURES ===================================
+___________ TestDashboard.test_sort_by_price_low_to_high[chromium] ____________
+tests\ui\test_dashboard.py:17: in test_sort_by_price_low_to_high
+    logged_in_page.sort_by("Price (low to high)")
+pages\dashboard_page.py:21: in sort_by
+    self.page.select_option(".product_sort_container select", label=label)
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:11083: in select_option
+    self._sync(
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_page.py:1006: in select_option
+    return await self._main_frame.select_option(**params)
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py:678: in select_option
+    return await self._channel.send("selectOption", params)
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:61: in send
+    return await self._connection.wrap_api_call(
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:528: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.select_option: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator(".product_sort_container select")
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_ui_test_dashboard.py_TestDashboard_test_sort_by_price_low_to_high[chromium_20260702_095145.json
+_______ TestLogin.test_demo_intentional_failure_for_explainer[chromium] _______
+tests\ui\test_login.py:52: in test_demo_intentional_failure_for_explainer
+    login_page.page.locator("#non-existent-login-btn").click()
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:15450: in click
+    self._sync(
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py:156: in click
+    return await self._frame.click(self._selector, strict=True, **params)
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py:488: in click
+    await self._channel.send("click", locals_to_params(locals()))
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:61: in send
+    return await self._connection.wrap_api_call(
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:528: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#non-existent-login-btn")
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_ui_test_login.py_TestLogin_test_demo_intentional_failure_for_explainer[chr_20260702_095240.json
+--- Generated html report: file:///C:/playwright/reports/pytest_report.html ---
+=========================== short test summary info ===========================
+FAILED tests/ui/test_dashboard.py::TestDashboard::test_sort_by_price_low_to_high[chromium] - playwright._impl._errors.TimeoutError: Page.select_option: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".product_sort_container select")
+FAILED tests/ui/test_login.py::TestLogin::test_demo_intentional_failure_for_explainer[chromium] - playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#non-existent-login-btn")
+================== 2 failed, 12 passed in 109.56s (0:01:49) ===================

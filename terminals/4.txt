@@ -1,0 +1,135 @@
+---
+pid: 39864
+cwd: "C:\playwright"
+command: "py -m pytest C:\\playwright\\tests\\api -m api -v"
+started_at: 2026-07-02T09:47:12.872Z
+running_for_ms: 1695000  
+---
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-8.3.4, pluggy-1.6.0 -- C:\Users\balar\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.0', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.14.1', 'base-url': '2.1.0', 'html': '4.1.1', 'metadata': '3.1.1', 'playwright': '0.6.2'}, 'Base URL': ''}
+rootdir: C:\playwright
+configfile: pytest.ini
+plugins: anyio-4.14.1, base-url-2.1.0, html-4.1.1, metadata-3.1.1, playwright-0.6.2
+collecting ... collected 10 items
+
+tests/api/test_rest_api.py::TestRestAPI::test_get_users_returns_200_with_schema FAILED [ 10%]
+tests/api/test_rest_api.py::TestRestAPI::test_get_single_user_returns_200 FAILED [ 20%]
+tests/api/test_rest_api.py::TestRestAPI::test_get_nonexistent_user_returns_404 FAILED [ 30%]
+tests/api/test_rest_api.py::TestRestAPI::test_post_user_creates_resource FAILED [ 40%]
+tests/api/test_rest_api.py::TestRestAPI::test_put_user_updates_resource FAILED [ 50%]
+tests/api/test_rest_api.py::TestRestAPI::test_delete_user_returns_204 FAILED [ 60%]
+tests/api/test_rest_api.py::TestRestAPI::test_login_with_valid_credentials FAILED [ 70%]
+tests/api/test_rest_api.py::TestRestAPI::test_login_with_missing_password_returns_400 FAILED [ 80%]
+tests/api/test_rest_api.py::TestRestAPI::test_invalid_json_payload_returns_error PASSED [ 90%]
+tests/api/test_rest_api.py::TestRestAPI::test_request_timeout_handling PASSED [100%]
+
+================================== FAILURES ===================================
+_____________ TestRestAPI.test_get_users_returns_200_with_schema ______________
+tests\api\test_rest_api.py:42: in test_get_users_returns_200_with_schema
+    assert response.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_get_users_returns_200_with_schema_20260702_094733.json
+________________ TestRestAPI.test_get_single_user_returns_200 _________________
+tests\api\test_rest_api.py:47: in test_get_single_user_returns_200
+    assert response.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_get_single_user_returns_200_20260702_094735.json
+______________ TestRestAPI.test_get_nonexistent_user_returns_404 ______________
+tests\api\test_rest_api.py:53: in test_get_nonexistent_user_returns_404
+    assert response.status_code == 404
+E   assert 401 == 404
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_get_nonexistent_user_returns_404_20260702_094737.json
+_________________ TestRestAPI.test_post_user_creates_resource _________________
+tests\api\test_rest_api.py:58: in test_post_user_creates_resource
+    assert response.status_code == 201
+E   assert 401 == 201
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_post_user_creates_resource_20260702_094737.json
+_________________ TestRestAPI.test_put_user_updates_resource __________________
+tests\api\test_rest_api.py:68: in test_put_user_updates_resource
+    assert response.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_put_user_updates_resource_20260702_094738.json
+__________________ TestRestAPI.test_delete_user_returns_204 ___________________
+tests\api\test_rest_api.py:75: in test_delete_user_returns_204
+    assert response.status_code == 204
+E   assert 401 == 204
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_delete_user_returns_204_20260702_094739.json
+________________ TestRestAPI.test_login_with_valid_credentials ________________
+tests\api\test_rest_api.py:79: in test_login_with_valid_credentials
+    assert response.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_login_with_valid_credentials_20260702_094739.json
+__________ TestRestAPI.test_login_with_missing_password_returns_400 ___________
+tests\api\test_rest_api.py:88: in test_login_with_missing_password_returns_400
+    assert response.status_code == 400
+E   assert 401 == 400
+E    +  where 401 = <Response [401]>.status_code
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_api_test_rest_api.py_TestRestAPI_test_login_with_missing_password_returns__20260702_094739.json
+--- Generated html report: file:///C:/playwright/reports/pytest_report.html ---
+=========================== short test summary info ===========================
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_get_users_returns_200_with_schema - assert 401 == 200
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_get_single_user_returns_200 - assert 401 == 200
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_get_nonexistent_user_returns_404 - assert 401 == 404
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_post_user_creates_resource - assert 401 == 201
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_put_user_updates_resource - assert 401 == 200
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_delete_user_returns_204 - assert 401 == 204
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_login_with_valid_credentials - assert 401 == 200
+ +  where 401 = <Response [401]>.status_code
+FAILED tests/api/test_rest_api.py::TestRestAPI::test_login_with_missing_password_returns_400 - assert 401 == 400
+ +  where 401 = <Response [401]>.status_code
+======================== 8 failed, 2 passed in 11.40s =========================

@@ -1,0 +1,47 @@
+---
+pid: 10772
+cwd: "C:\playwright"
+command: "py -m pytest C:\\playwright\\tests\\ui\\test_demo_failure.py -m demo_failure -v --browser chromium"
+started_at: 2026-07-02T10:02:02.356Z
+running_for_ms: 804995   
+---
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-8.3.4, pluggy-1.6.0 -- C:\Users\balar\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.0', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.14.1', 'base-url': '2.1.0', 'html': '4.1.1', 'metadata': '3.1.1', 'playwright': '0.6.2'}, 'Base URL': ''}
+rootdir: C:\playwright
+configfile: pytest.ini
+plugins: anyio-4.14.1, base-url-2.1.0, html-4.1.1, metadata-3.1.1, playwright-0.6.2
+collecting ... collected 1 item
+
+tests/ui/test_demo_failure.py::test_demo_intentional_failure_for_explainer[chromium] FAILED [100%]
+
+================================== FAILURES ===================================
+____________ test_demo_intentional_failure_for_explainer[chromium] ____________
+tests\ui\test_demo_failure.py:12: in test_demo_intentional_failure_for_explainer
+    login_page.page.locator("#non-existent-login-btn").click()
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:15450: in click
+    self._sync(
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py:156: in click
+    return await self._frame.click(self._selector, strict=True, **params)
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py:488: in click
+    await self._channel.send("click", locals_to_params(locals()))
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:61: in send
+    return await self._connection.wrap_api_call(
+C:\Users\balar\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:528: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#non-existent-login-btn")
+----------------------------- AI Failure Analysis -----------------------------
+Reason: Assertion failed: expected element or value not found
+Cause: Locator may be outdated or page did not finish loading before assertion
+Fix: Add explicit wait for element visibility; verify selector matches current DOM
+Confidence: 0.78
+Report: C:\playwright\reports\failure_analysis\analysis_tests_ui_test_demo_failure.py_test_demo_intentional_failure_for_explainer[chromi_20260702_100244.json
+--- Generated html report: file:///C:/playwright/reports/pytest_report.html ---
+=========================== short test summary info ===========================
+FAILED tests/ui/test_demo_failure.py::test_demo_intentional_failure_for_explainer[chromium] - playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#non-existent-login-btn")
+============================= 1 failed in 35.92s ==============================

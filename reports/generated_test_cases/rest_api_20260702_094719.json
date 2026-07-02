@@ -1,0 +1,47 @@
+{
+  "module": "Login",
+  "test_cases": [
+    {
+      "id": "TC-L01",
+      "title": "Valid login with standard user",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": "User is on login page",
+      "steps": [
+        "Enter valid username",
+        "Enter valid password",
+        "Click Login"
+      ],
+      "expected_result": "User lands on inventory dashboard",
+      "automation_hint": "#user-name, #password, #login-button"
+    },
+    {
+      "id": "TC-L02",
+      "title": "Invalid password shows error",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": "User is on login page",
+      "steps": [
+        "Enter valid username",
+        "Enter wrong password",
+        "Click Login"
+      ],
+      "expected_result": "Error message displayed, user stays on login",
+      "automation_hint": "[data-test='error']"
+    },
+    {
+      "id": "TC-L03",
+      "title": "Locked out user cannot login",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": "User is on login page",
+      "steps": [
+        "Enter locked_out_user",
+        "Enter password",
+        "Click Login"
+      ],
+      "expected_result": "Locked out error message shown",
+      "automation_hint": "locked_out_user credentials"
+    }
+  ]
+}
